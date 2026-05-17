@@ -30,17 +30,19 @@ import com.testgen.service.DatabaseService;
  */
 public class SettingsDialog extends JDialog {
 
-    private final JTextField txtApiKey, txtAiModel;
+    private final JTextField txtGeminiApiKey, txtGeminiModel;
+    private final JComboBox<String> cmbGeminiProvider;
+    private final JTextField txtGroqApiKey, txtGroqModel;
+    private final JComboBox<String> cmbGroqProvider;
     private final JTextField txtDbServer, txtDbPort, txtDbName, txtDbUser;
     private final JPasswordField txtDbPassword;
     private final JCheckBox chkWindowsAuth;
     private final JTextField txtGppPath;
     private final JSpinner spnTimeLimit;
-    private final JComboBox<String> cmbProvider;
 
     public SettingsDialog(JFrame parent) {
         super(parent, "Cài Đặt Hệ Thống", true);
-        setSize(520, 480);
+        setSize(520, 520);
         setLocationRelativeTo(parent);
         setResizable(false);
         getContentPane().setBackground(UIStyle.LIGHT_BG);
@@ -59,58 +61,105 @@ public class SettingsDialog extends JDialog {
         g.anchor = GridBagConstraints.WEST;
         g.fill = GridBagConstraints.HORIZONTAL;
 
+        // Gemini controls
         g.gridx = 0;
         g.gridy = 0;
         g.weightx = 0;
-        JLabel lblApiKey = UIStyle.createLabel("API Key:");
-        aiPanel.add(lblApiKey, g);
+        JLabel lblGeminiApiKey = UIStyle.createLabel("Gemini API Key:");
+        aiPanel.add(lblGeminiApiKey, g);
         g.gridx = 1;
         g.weightx = 1;
-        txtApiKey = new JTextField(cfg.getApiKey(), 30);
-        txtApiKey.setFont(UIStyle.NORMAL_FONT);
-        txtApiKey.setBackground(Color.WHITE);
-        aiPanel.add(txtApiKey, g);
+        txtGeminiApiKey = new JTextField(cfg.getGeminiApiKey(), 30);
+        txtGeminiApiKey.setFont(UIStyle.NORMAL_FONT);
+        txtGeminiApiKey.setBackground(Color.WHITE);
+        aiPanel.add(txtGeminiApiKey, g);
 
         g.gridx = 0;
         g.gridy = 1;
         g.weightx = 0;
-        JLabel lblModel = UIStyle.createLabel("Model:");
-        aiPanel.add(lblModel, g);
+        JLabel lblGeminiModel = UIStyle.createLabel("Gemini Model:");
+        aiPanel.add(lblGeminiModel, g);
         g.gridx = 1;
         g.weightx = 1;
-        txtAiModel = new JTextField(cfg.getAiModel(), 30);
-        txtAiModel.setFont(UIStyle.NORMAL_FONT);
-        txtAiModel.setBackground(Color.WHITE);
-        aiPanel.add(txtAiModel, g);
+        txtGeminiModel = new JTextField(cfg.getGeminiModel(), 30);
+        txtGeminiModel.setFont(UIStyle.NORMAL_FONT);
+        txtGeminiModel.setBackground(Color.WHITE);
+        aiPanel.add(txtGeminiModel, g);
 
         g.gridx = 0;
         g.gridy = 2;
         g.weightx = 0;
-        JLabel lblProvider = UIStyle.createLabel("Provider:");
-        aiPanel.add(lblProvider, g);
+        JLabel lblGeminiProvider = UIStyle.createLabel("Gemini Provider:");
+        aiPanel.add(lblGeminiProvider, g);
         g.gridx = 1;
         g.weightx = 1;
-        cmbProvider = new JComboBox<>(new String[] { "gemini", "groq" });
-        cmbProvider.setSelectedItem(cfg.getAiProvider());
-        cmbProvider.setFont(UIStyle.NORMAL_FONT);
-        cmbProvider.setBackground(Color.WHITE);
-        aiPanel.add(cmbProvider, g);
+        cmbGeminiProvider = new JComboBox<>(new String[] { "gemini", "groq" });
+        cmbGeminiProvider.setSelectedItem(cfg.getGeminiProvider());
+        cmbGeminiProvider.setFont(UIStyle.NORMAL_FONT);
+        cmbGeminiProvider.setBackground(Color.WHITE);
+        aiPanel.add(cmbGeminiProvider, g);
 
-        // Tự động đổi model mặc định khi đổi provider
-        cmbProvider.addActionListener(e -> {
-            String p = (String) cmbProvider.getSelectedItem();
+        cmbGeminiProvider.addActionListener(e -> {
+            String p = (String) cmbGeminiProvider.getSelectedItem();
             if ("groq".equals(p)) {
-                txtAiModel.setText("llama-3.3-70b-versatile");
+                txtGeminiModel.setText("llama-3.3-70b-versatile");
             } else {
-                txtAiModel.setText("gemini-2.0-flash");
+                txtGeminiModel.setText("gemini-2.0-flash");
+            }
+        });
+
+        // Groq controls
+        g.gridx = 0;
+        g.gridy = 3;
+        g.weightx = 0;
+        JLabel lblGroqApiKey = UIStyle.createLabel("Groq API Key:");
+        aiPanel.add(lblGroqApiKey, g);
+        g.gridx = 1;
+        g.weightx = 1;
+        txtGroqApiKey = new JTextField(cfg.getGroqApiKey(), 30);
+        txtGroqApiKey.setFont(UIStyle.NORMAL_FONT);
+        txtGroqApiKey.setBackground(Color.WHITE);
+        aiPanel.add(txtGroqApiKey, g);
+
+        g.gridx = 0;
+        g.gridy = 4;
+        g.weightx = 0;
+        JLabel lblGroqModel = UIStyle.createLabel("Groq Model:");
+        aiPanel.add(lblGroqModel, g);
+        g.gridx = 1;
+        g.weightx = 1;
+        txtGroqModel = new JTextField(cfg.getGroqModel(), 30);
+        txtGroqModel.setFont(UIStyle.NORMAL_FONT);
+        txtGroqModel.setBackground(Color.WHITE);
+        aiPanel.add(txtGroqModel, g);
+
+        g.gridx = 0;
+        g.gridy = 5;
+        g.weightx = 0;
+        JLabel lblGroqProvider = UIStyle.createLabel("Groq Provider:");
+        aiPanel.add(lblGroqProvider, g);
+        g.gridx = 1;
+        g.weightx = 1;
+        cmbGroqProvider = new JComboBox<>(new String[] { "gemini", "groq" });
+        cmbGroqProvider.setSelectedItem(cfg.getGroqProvider());
+        cmbGroqProvider.setFont(UIStyle.NORMAL_FONT);
+        cmbGroqProvider.setBackground(Color.WHITE);
+        aiPanel.add(cmbGroqProvider, g);
+
+        cmbGroqProvider.addActionListener(e -> {
+            String p = (String) cmbGroqProvider.getSelectedItem();
+            if ("groq".equals(p)) {
+                txtGroqModel.setText("llama-3.3-70b-versatile");
+            } else {
+                txtGroqModel.setText("gemini-2.0-flash");
             }
         });
 
         g.gridx = 0;
-        g.gridy = 3;
+        g.gridy = 6;
         g.gridwidth = 2;
         JLabel lblHint = new JLabel(
-                "<html><small><i>Gemini: gemini-2.0-flash | Groq: llama-3.3-70b-versatile</i></small></html>");
+                "<html><small><i>Gemini (OCR & Phân tích) | Groq (Sinh Test & Code)</i></small></html>");
         lblHint.setFont(UIStyle.NORMAL_FONT);
         lblHint.setForeground(UIStyle.DARK_TEXT);
         aiPanel.add(lblHint, g);
@@ -263,9 +312,12 @@ public class SettingsDialog extends JDialog {
 
     private void saveSettings() {
         AppConfig cfg = AppConfig.getInstance();
-        cfg.setApiKey(txtApiKey.getText().trim());
-        cfg.setAiModel(txtAiModel.getText().trim());
-        cfg.setAiProvider((String) cmbProvider.getSelectedItem());
+        cfg.setGeminiApiKey(txtGeminiApiKey.getText().trim());
+        cfg.setGeminiModel(txtGeminiModel.getText().trim());
+        cfg.setGeminiProvider((String) cmbGeminiProvider.getSelectedItem());
+        cfg.setGroqApiKey(txtGroqApiKey.getText().trim());
+        cfg.setGroqModel(txtGroqModel.getText().trim());
+        cfg.setGroqProvider((String) cmbGroqProvider.getSelectedItem());
         cfg.setDbServer(txtDbServer.getText().trim());
         cfg.setDbPort(txtDbPort.getText().trim());
         cfg.setDbName(txtDbName.getText().trim());

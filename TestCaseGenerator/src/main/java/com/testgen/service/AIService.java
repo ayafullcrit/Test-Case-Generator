@@ -34,7 +34,8 @@ public class AIService {
                 "No markdown, no explanation — just the JSON object.\n\n" +
                 "Problem Statement:\n" + problemText;
 
-        return callAI(prompt);
+        // Phân tích đề do Gemini đảm nhiệm
+        return callGemini(prompt);
     }
 
     // ──────────────────────────────────────────────────────────────────
@@ -53,7 +54,8 @@ public class AIService {
                 "Count: " + count + "\n" +
                 "Problem:\n" + problemText + "\n\nAnalysis:\n" + analysisJson;
 
-        String raw = callAI(prompt);
+        // Sinh test do Groq đảm nhiệm
+        String raw = callGroq(prompt);
 
         List<TestCase> list = new ArrayList<>();
         try {
@@ -108,7 +110,8 @@ public class AIService {
                 "Start directly with #include or using or int main.\n\n" +
                 instruction + "\n\nProblem:\n" + problemText;
 
-        String code = callAI(prompt);
+        // Sinh code do Groq đảm nhiệm
+        String code = callGroq(prompt);
         // Làm sạch code nếu AI trả về trong ```cpp ... ```
         return code.replaceAll("(?s)```(cpp)?", "").trim();
     }
@@ -118,17 +121,14 @@ public class AIService {
     // ──────────────────────────────────────────────────────────────────
     public String extractTextFromImage(String base64Image, String mimeType)
             throws IOException, InterruptedException {
-        String provider = AppConfig.getInstance().getAiProvider();
-        if ("groq".equalsIgnoreCase(provider)) {
-            return extractTextFromImageGroq(base64Image, mimeType);
-        }
+        // OCR do Gemini đảm nhiệm
         return extractTextFromImageGemini(base64Image, mimeType);
     }
 
     private String extractTextFromImageGroq(String base64Image, String mimeType)
             throws IOException, InterruptedException {
-        String apiKey = AppConfig.getInstance().getApiKey();
-        String model = AppConfig.getInstance().getAiModel();
+        String apiKey = AppConfig.getInstance().getGroqApiKey();
+        String model = AppConfig.getInstance().getGroqModel();
         // Nếu đang dùng model text, tự động chuyển sang model vision của Groq để extract
         if (!model.contains("vision")) {
             model = "llama-3.2-11b-vision-preview";
@@ -177,8 +177,8 @@ public class AIService {
 
     private String extractTextFromImageGemini(String base64Image, String mimeType)
             throws IOException, InterruptedException {
-        String apiKey = AppConfig.getInstance().getApiKey();
-        String model = AppConfig.getInstance().getAiModel();
+        String apiKey = AppConfig.getInstance().getGeminiApiKey();
+        String model = AppConfig.getInstance().getGeminiModel();
         String url = API_BASE_URL + model + ":generateContent?key=" + apiKey;
 
         JSONObject promptPart = new JSONObject().put("text",
@@ -210,11 +210,11 @@ public class AIService {
 
     // ── Groq API (OpenAI-compatible) ──────────────────────────────
     private String callGroq(String prompt) throws IOException, InterruptedException {
-        String apiKey = AppConfig.getInstance().getApiKey();
+        String apiKey = AppConfig.getInstance().getGroqApiKey();
         if (apiKey == null || apiKey.isBlank())
             throw new IOException("Groq API key chưa được cài đặt. Lấy key tại console.groq.com");
 
-        String model = AppConfig.getInstance().getAiModel();
+        String model = AppConfig.getInstance().getGroqModel();
 
         // Cấu trúc request theo chuẩn OpenAI
         JSONObject message = new JSONObject()
@@ -257,11 +257,11 @@ public class AIService {
     }
 
     private String callGemini(String prompt) throws IOException, InterruptedException {
-        String apiKey = AppConfig.getInstance().getApiKey();
+        String apiKey = AppConfig.getInstance().getGeminiApiKey();
         if (apiKey == null || apiKey.isBlank())
             throw new IOException("API key chưa được cài đặt. Hãy lấy Gemini API Key tại aistudio.google.com");
 
-        String model = AppConfig.getInstance().getAiModel();
+        String model = AppConfig.getInstance().getGeminiModel();
         String url = API_BASE_URL + model + ":generateContent?key=" + apiKey;
 
         // Cấu trúc JSON của Gemini
