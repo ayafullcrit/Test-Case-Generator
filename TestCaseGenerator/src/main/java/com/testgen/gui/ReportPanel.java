@@ -1,13 +1,27 @@
 package com.testgen.gui;
 
-import com.testgen.model.Problem;
-import com.testgen.service.DatabaseService;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.util.List;
 
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFileChooser;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
+import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
-import java.awt.*;
-import java.util.List;
+
+import com.testgen.model.Problem;
+import com.testgen.service.DatabaseService;
 
 /**
  * Tab 4: Báo cáo kết quả đánh giá bộ test.

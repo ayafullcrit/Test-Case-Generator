@@ -1,11 +1,18 @@
 package com.testgen.gui;
 
+import java.awt.BorderLayout;
+import java.util.List;
+
+import javax.swing.BorderFactory;
+import javax.swing.JFrame;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JTabbedPane;
+
 import com.testgen.model.Problem;
 import com.testgen.service.DatabaseService;
-
-import javax.swing.*;
-import java.awt.*;
-import java.util.List;
 
 /**
  * Cửa sổ chính: JTabbedPane 4 tab + menu bar.

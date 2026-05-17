@@ -1,7 +1,6 @@
 package com.testgen.gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.FlowLayout;
 import java.io.File;
 import java.nio.file.Files;

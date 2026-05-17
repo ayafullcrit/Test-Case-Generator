@@ -1,8 +1,13 @@
-﻿package com.testgen.gui;
+package com.testgen.gui;
 
-import com.testgen.model.Problem;
-import com.testgen.model.TestCase;
-import com.testgen.service.DatabaseService;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -16,14 +21,10 @@ import javax.swing.JTextArea;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
-import java.awt.BorderLayout;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.util.ArrayList;
-import java.util.List;
+
+import com.testgen.model.Problem;
+import com.testgen.model.TestCase;
+import com.testgen.service.DatabaseService;
 
 /**
  * Tab 2: Hien thi va quan ly danh sach test cases.
